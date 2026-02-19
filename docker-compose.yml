@@ -1,0 +1,19 @@
+services:
+  web:
+    image: nginx:alpine
+    security_opt:
+      - "apparmor:unconfined"
+    ports:
+      - "3004:80"
+    volumes:
+      - /root/tws-hub:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    security_opt:
+      - "apparmor:unconfined"
+    command: tunnel --url http://web:80
+    restart: unless-stopped
+    depends_on:
+      - web
