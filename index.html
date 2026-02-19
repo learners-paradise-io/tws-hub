@@ -2266,6 +2266,27 @@
       }
     })();
   </script>
+  <!-- Table Wrapper Plugin -->
+  <script>
+    (function () {
+      window.$docsify = window.$docsify || {};
+      window.$docsify.plugins = window.$docsify.plugins || [];
+      window.$docsify.plugins.push(function (hook) {
+        hook.doneEach(function () {
+          var tables = document.querySelectorAll('.markdown-section table');
+          tables.forEach(function (table) {
+            if (!table.parentElement.classList.contains('table-wrapper')) {
+              var wrapper = document.createElement('div');
+              wrapper.className = 'table-wrapper';
+              table.parentNode.insertBefore(wrapper, table);
+              wrapper.appendChild(table);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
   <!-- Quiz Logic -->
   <script>
     (function () {
